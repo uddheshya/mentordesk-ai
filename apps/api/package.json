@@ -1,0 +1,27 @@
+{
+  "name": "@mentordesk/api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "worker": "tsx src/worker.ts",
+    "start": "node dist/server.js",
+    "worker:start": "node dist/worker.js",
+    "build": "tsc --project tsconfig.build.json",
+    "test": "tsx --test src/retrieval.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bullmq": "^5.81.6",
+    "fastify": "^5.12.9",
+    "ioredis": "^5.11.1",
+    "mongodb": "^7.10.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "mentordesk-ai",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "dev": "concurrently -k -n api,worker,web -c cyan,magenta,green \"npm:dev:api\" \"npm:dev:worker\" \"npm:dev:web\"",
+    "dev:api": "pnpm --filter @mentordesk/api dev",
+    "dev:worker": "pnpm --filter @mentordesk/api worker",
+    "dev:web": "pnpm --filter @mentordesk/web dev",
+    "build": "pnpm --filter @mentordesk/api build && pnpm --filter @mentordesk/web build",
+    "typecheck": "pnpm --filter @mentordesk/api typecheck && pnpm --filter @mentordesk/web typecheck",
+    "test": "pnpm --filter @mentordesk/api test"
+  },
+  "devDependencies": { "concurrently": "^9.2.1" }
+}
