@@ -2,8 +2,9 @@ import { collection, type ChunkRecord } from "./db.js";
 import { embed, type RetrievedSource } from "./ai.js";
 
 export function cosine(a: number[], b: number[]): number {
+  if (a.length !== b.length) return 0;
   let dot = 0; let normA = 0; let normB = 0;
-  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+  for (let i = 0; i < a.length; i++) {
     dot += a[i]! * b[i]!; normA += a[i]! ** 2; normB += b[i]! ** 2;
   }
   return normA && normB ? dot / (Math.sqrt(normA) * Math.sqrt(normB)) : 0;

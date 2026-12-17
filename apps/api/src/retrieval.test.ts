@@ -18,6 +18,10 @@ test("cosine ranks identical vectors at one and rejects zero vectors", () => {
   assert.equal(cosine([0, 0], [1, 1]), 0);
 });
 
+test("cosine rejects vectors with different embedding dimensions", () => {
+  assert.equal(cosine([1, 0, 1], [1, 0]), 0);
+});
+
 test("lexicalScore normalizes distinct query terms and ignores short words", () => {
   assert.equal(lexicalScore("request mentor feedback", "Request mentor feedback before class."), 1);
   assert.equal(lexicalScore("request mentor feedback", "Request a mentor follow-up."), 2 / 3);
